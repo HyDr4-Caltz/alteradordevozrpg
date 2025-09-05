@@ -17,7 +17,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let output_config = output_device.default_output_config()?;
 
     let ring_buffer = HeapRb::<f32>::new(4096);
-    let (producer, consumer) = ring_buffer.split();
+    let (producer, consumer) = ring_buffer.split(); 
 
     let producer = Arc::new(Mutex::new(producer));
     let consumer = Arc::new(Mutex::new(consumer));
