@@ -1,0 +1,10 @@
+[package]
+name = "alterador_de_voz"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+biquad = "0.5.0"
+cpal = "0.15.3"
+rand = "0.9.2"
+ringbuf = "0.3.3"
