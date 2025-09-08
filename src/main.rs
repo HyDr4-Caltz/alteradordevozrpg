@@ -8,7 +8,7 @@ use rand::{rngs::StdRng, Rng, SeedableRng};
 fn main() -> Result<(), Box<dyn Error>> {
     let host = cpal::default_host();
     let input_device = host.default_input_device().expect("Nenhum mic detectado");
-    let output_device = host.default_output_device().expect("Nenhuma saida de audio detectada.");
+    let output_device = host.output_devices()?.find(|d| d.name().map(|name| name.contains("CABLE Input")).unwrap_or(false)).expect("Nenhuma saida de audio detectada.");
 
     println!("Usando Mic {}", input_device.name()?);
     println!("Usando Saida de Som {}", output_device.name()?);
